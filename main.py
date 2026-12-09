@@ -116,8 +116,10 @@ def solve_data(nums):
 
 def main():
     # file mode (grading): /input/<id>.in -> /output/<id>.out
-    in_dir = "/input"
-    out_dir = "/output"
+    # The local process driver uses MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR
+    # env vars instead of the /input and /output mounts, so honour those.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     data = None
     out_path = None
     if os.path.isdir(in_dir):
